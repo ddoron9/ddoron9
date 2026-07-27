@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.ddoron9.squirrel</string>
+
+  <!-- Edit both paths: `which node` for the first, the checkout for the second. -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/node</string>
+    <string>/Users/CHANGEME/ddoron9/agent/squirrel.mjs</string>
+  </array>
+
+  <!-- StartInterval survives sleep: a run missed while the lid was shut fires
+       shortly after wake, rather than being skipped the way cron would. -->
+  <key>StartInterval</key>
+  <integer>3600</integer>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>StandardOutPath</key>
+  <string>/Users/CHANGEME/.squirrel/agent.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/CHANGEME/.squirrel/agent.log</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+</dict>
+</plist>
