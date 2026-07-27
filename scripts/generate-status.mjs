@@ -7,7 +7,7 @@
 //   node scripts/generate-status.mjs --state office_focus --out /tmp/preview.svg
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname } from 'node:path';
+import { dirname, join } from 'node:path';
 
 const PX = 5;
 const PAD = 18;
@@ -68,13 +68,30 @@ const SCENES = {
 };
 
 function parseArgs(argv) {
-  const args = { in: 'profile/status.json', out: 'profile/status.svg', state: null };
+  const args = { in: 'profile/status.json', out: 'profile/status.svg', state: null, scenes: 'profile/scenes' };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--in') args.in = argv[++i];
     else if (argv[i] === '--out') args.out = argv[++i];
     else if (argv[i] === '--state') args.state = argv[++i];
+    else if (argv[i] === '--scenes') args.scenes = argv[++i];
   }
   return args;
+}
+
+const MIME = { png: 'image/png', webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif' };
+
+// Artwork has to be inlined: an SVG served through GitHub's camo proxy cannot
+// pull in a second file, so a referenced image would render as a blank box.
+async function loadArt(dir, state) {
+  for (const ext of ['png', 'webp', 'gif', 'jpg', 'jpeg']) {
+    try {
+      const bytes = await readFile(join(dir, `${state}.${ext}`));
+      return `data:${MIME[ext]};base64,${bytes.toString('base64')}`;
+    } catch {
+      // try the next extension
+    }
+  }
+  return null;
 }
 
 const esc = (s) => String(s).replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
@@ -90,10 +107,11 @@ function ago(iso) {
   return `${Math.floor(hours / 24)}d ago`;
 }
 
-function render({ state, z, at, stale }) {
+function render({ state, z, at, stale, art }) {
   const scene = SCENES[state] ?? SCENES.unknown;
-  const artW = SQUIRREL[0].length * PX;
-  const artH = SQUIRREL.length * PX;
+  const ART_BOX = 148;
+  const artW = art ? ART_BOX : SQUIRREL[0].length * PX;
+  const artH = art ? ART_BOX : SQUIRREL.length * PX;
   const artX = PAD + 10;
   const artY = PAD + 6;
   const svgH = artY + artH + PAD;
@@ -134,11 +152,13 @@ function render({ state, z, at, stale }) {
   };
   const prop = scene.prop ? props[scene.prop] ?? '' : '';
 
+  // Keeps the text block centred against whichever art size is in use.
+  const textY = artY + Math.max(0, (artH - 96) / 2);
   const seen = ago(at);
   const zLine =
     typeof z === 'number'
-      ? `<text x="${panelX}" y="${artY + 88}" class="meta">${z >= 0 ? '+' : ''}${z.toFixed(1)}σ vs a usual ${new Date(at ?? Date.now()).getHours()}:00</text>`
-      : `<text x="${panelX}" y="${artY + 88}" class="meta">baseline still filling in</text>`;
+      ? `<text x="${panelX}" y="${textY + 88}" class="meta">${z >= 0 ? '+' : ''}${z.toFixed(1)}σ vs a usual ${new Date(at ?? Date.now()).getHours()}:00</text>`
+      : `<text x="${panelX}" y="${textY + 88}" class="meta">baseline still filling in</text>`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${svgH}" viewBox="0 0 ${WIDTH} ${svgH}" role="img" aria-label="Current status: ${esc(scene.label)}">
 <style><![CDATA[
@@ -165,11 +185,16 @@ function render({ state, z, at, stale }) {
 <title>Current status: ${esc(scene.label)}</title>
 <rect width="${WIDTH}" height="${svgH}" rx="6" fill="${BG}"/>
 <rect x="${panelX - 16}" y="${PAD - 2}" width="1" height="${svgH - PAD * 2 + 4}" fill="${RULE}"/>
-<g class="art">${body}${eyes}${prop}<g class="blink">${lid(3)}${lid(7)}</g></g>
-<circle cx="${panelX + 4}" cy="${artY + 14}" r="4" class="${stale ? '' : 'dot'}" fill="${stale ? DIM : ACCENT}"/>
-<text x="${panelX + 16}" y="${artY + 18}" class="meta">${stale ? 'STALE' : 'LIVE'}${seen ? ` · ${esc(seen)}` : ''}</text>
-<text x="${panelX}" y="${artY + 54}" class="label">${esc(scene.label)}</text>
-<text x="${panelX}" y="${artY + 74}" class="note">${esc(scene.note)}</text>
+${
+    art
+      ? `<clipPath id="art"><rect x="${artX}" y="${artY}" width="${artW}" height="${artH}" rx="10"/></clipPath>` +
+        `<g class="art"><image href="${art}" x="${artX}" y="${artY}" width="${artW}" height="${artH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#art)"/></g>`
+      : `<g class="art">${body}${eyes}${prop}<g class="blink">${lid(3)}${lid(7)}</g></g>`
+  }
+<circle cx="${panelX + 4}" cy="${textY + 14}" r="4" class="${stale ? '' : 'dot'}" fill="${stale ? DIM : ACCENT}"/>
+<text x="${panelX + 16}" y="${textY + 18}" class="meta">${stale ? 'STALE' : 'LIVE'}${seen ? ` · ${esc(seen)}` : ''}</text>
+<text x="${panelX}" y="${textY + 54}" class="label">${esc(scene.label)}</text>
+<text x="${panelX}" y="${textY + 74}" class="note">${esc(scene.note)}</text>
 ${zLine}
 </svg>
 `;
@@ -193,9 +218,12 @@ async function main() {
   const age = status.at ? Date.now() - new Date(status.at).getTime() : Infinity;
   const stale = !(age < 3 * 3600_000);
 
+  const state = stale ? 'unknown' : status.state;
+  const art = await loadArt(args.scenes, state);
+
   await mkdir(dirname(args.out), { recursive: true });
-  await writeFile(args.out, render({ ...status, state: stale ? 'unknown' : status.state, stale }));
-  console.log(`${args.out} — ${stale ? 'stale' : status.state}`);
+  await writeFile(args.out, render({ ...status, state, stale, art }));
+  console.log(`${args.out} — ${state}${art ? ' (generated art)' : ' (pixel fallback)'}`);
 }
 
 main().catch((err) => {
