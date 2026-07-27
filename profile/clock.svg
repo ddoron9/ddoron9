@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="628" height="132" viewBox="0 0 628 132" role="img" aria-label="Commits by hour of day, peaking at 02:00">
+<style><![CDATA[
+.ttl{font:600 10px ui-monospace,SFMono-Regular,Consolas,monospace;fill:#7d8590;letter-spacing:.14em}
+.tick{font:10px ui-monospace,SFMono-Regular,Consolas,monospace;fill:#7d8590}
+.lbl{font:600 9px ui-monospace,SFMono-Regular,Consolas,monospace;fill:#7d8590;letter-spacing:.12em}
+.val{font:700 17px ui-monospace,SFMono-Regular,Consolas,monospace;fill:#e6edf3}
+.say{font:600 13px ui-monospace,SFMono-Regular,Consolas,monospace;fill:#e6edf3}
+.bar{transform-box:fill-box;transform-origin:bottom}
+.b0{transform:scaleY(0);animation:b0 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b1{transform:scaleY(0);animation:b1 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b2{transform:scaleY(0);animation:b2 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b3{transform:scaleY(0);animation:b3 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b4{transform:scaleY(0);animation:b4 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b5{transform:scaleY(0);animation:b5 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b6{transform:scaleY(0);animation:b6 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b7{transform:scaleY(0);animation:b7 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b8{transform:scaleY(0);animation:b8 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b9{transform:scaleY(0);animation:b9 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b10{transform:scaleY(0);animation:b10 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b11{transform:scaleY(0);animation:b11 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b12{transform:scaleY(0);animation:b12 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b13{transform:scaleY(0);animation:b13 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b14{transform:scaleY(0);animation:b14 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b15{transform:scaleY(0);animation:b15 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b16{transform:scaleY(0);animation:b16 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b17{transform:scaleY(0);animation:b17 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b18{transform:scaleY(0);animation:b18 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b19{transform:scaleY(0);animation:b19 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b20{transform:scaleY(0);animation:b20 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b21{transform:scaleY(0);animation:b21 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b22{transform:scaleY(0);animation:b22 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.b23{transform:scaleY(0);animation:b23 5.14s infinite cubic-bezier(.2,.8,.3,1)}
+.say{opacity:0;animation:say 5.14s infinite ease-out}
+@keyframes b0{0%,0%{transform:scaleY(0)}9.728%,100%{transform:scaleY(1)}}
+@keyframes b1{0%,0.681%{transform:scaleY(0)}10.409%,100%{transform:scaleY(1)}}
+@keyframes b2{0%,1.362%{transform:scaleY(0)}11.089%,100%{transform:scaleY(1)}}
+@keyframes b3{0%,2.043%{transform:scaleY(0)}11.77%,100%{transform:scaleY(1)}}
+@keyframes b4{0%,2.724%{transform:scaleY(0)}12.451%,100%{transform:scaleY(1)}}
+@keyframes b5{0%,3.405%{transform:scaleY(0)}13.132%,100%{transform:scaleY(1)}}
+@keyframes b6{0%,4.086%{transform:scaleY(0)}13.813%,100%{transform:scaleY(1)}}
+@keyframes b7{0%,4.767%{transform:scaleY(0)}14.494%,100%{transform:scaleY(1)}}
+@keyframes b8{0%,5.447%{transform:scaleY(0)}15.175%,100%{transform:scaleY(1)}}
+@keyframes b9{0%,6.128%{transform:scaleY(0)}15.856%,100%{transform:scaleY(1)}}
+@keyframes b10{0%,6.809%{transform:scaleY(0)}16.537%,100%{transform:scaleY(1)}}
+@keyframes b11{0%,7.49%{transform:scaleY(0)}17.218%,100%{transform:scaleY(1)}}
+@keyframes b12{0%,8.171%{transform:scaleY(0)}17.899%,100%{transform:scaleY(1)}}
+@keyframes b13{0%,8.852%{transform:scaleY(0)}18.58%,100%{transform:scaleY(1)}}
+@keyframes b14{0%,9.533%{transform:scaleY(0)}19.261%,100%{transform:scaleY(1)}}
+@keyframes b15{0%,10.214%{transform:scaleY(0)}19.942%,100%{transform:scaleY(1)}}
+@keyframes b16{0%,10.895%{transform:scaleY(0)}20.623%,100%{transform:scaleY(1)}}
+@keyframes b17{0%,11.576%{transform:scaleY(0)}21.304%,100%{transform:scaleY(1)}}
+@keyframes b18{0%,12.257%{transform:scaleY(0)}21.984%,100%{transform:scaleY(1)}}
+@keyframes b19{0%,12.938%{transform:scaleY(0)}22.665%,100%{transform:scaleY(1)}}
+@keyframes b20{0%,13.619%{transform:scaleY(0)}23.346%,100%{transform:scaleY(1)}}
+@keyframes b21{0%,14.3%{transform:scaleY(0)}24.027%,100%{transform:scaleY(1)}}
+@keyframes b22{0%,14.981%{transform:scaleY(0)}24.708%,100%{transform:scaleY(1)}}
+@keyframes b23{0%,15.661%{transform:scaleY(0)}25.389%,100%{transform:scaleY(1)}}
+@keyframes say{0%,26.07%{opacity:0}37.743%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .bar{animation:none!important;transform:none!important}
+  .say{animation:none!important;opacity:1!important}
+}
+]]></style>
+<title>When the commits actually happen</title>
+<rect width="628" height="132" rx="6" fill="#0d1117"/>
+<text x="24" y="32" class="ttl">COMMIT CLOCK · ASIA/SEOUL · 261 PUSHED</text>
+<rect x="24" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b0" x="24" y="56" width="14" height="36" rx="3" fill="#6e5bd8"/><rect x="44" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b1" x="44" y="58" width="14" height="34" rx="3" fill="#6e5bd8"/><rect x="64" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b2" x="64" y="44" width="14" height="48" rx="3" fill="#8b7bf0"/><rect x="84" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b3" x="84" y="54" width="14" height="38" rx="3" fill="#6e5bd8"/><rect x="104" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b4" x="104" y="78" width="14" height="14" rx="3" fill="#6e5bd8"/><rect x="124" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b5" x="124" y="88" width="14" height="4" rx="3" fill="#6e5bd8"/><rect x="144" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b6" x="144" y="90" width="14" height="2" rx="3" fill="#26a641"/><rect x="164" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b7" x="164" y="86" width="14" height="6" rx="3" fill="#26a641"/><rect x="184" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b8" x="184" y="84" width="14" height="8" rx="3" fill="#26a641"/><rect x="204" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b9" x="204" y="74" width="14" height="18" rx="3" fill="#26a641"/><rect x="224" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b10" x="224" y="58" width="14" height="34" rx="3" fill="#26a641"/><rect x="244" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b11" x="244" y="74" width="14" height="18" rx="3" fill="#26a641"/><rect x="264" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b12" x="264" y="76" width="14" height="16" rx="3" fill="#26a641"/><rect x="284" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b13" x="284" y="78" width="14" height="14" rx="3" fill="#26a641"/><rect x="304" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b14" x="304" y="74" width="14" height="18" rx="3" fill="#26a641"/><rect x="324" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b15" x="324" y="70" width="14" height="22" rx="3" fill="#26a641"/><rect x="344" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b16" x="344" y="72" width="14" height="20" rx="3" fill="#26a641"/><rect x="364" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b17" x="364" y="78" width="14" height="14" rx="3" fill="#26a641"/><rect x="384" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b18" x="384" y="78" width="14" height="14" rx="3" fill="#26a641"/><rect x="404" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b19" x="404" y="78" width="14" height="14" rx="3" fill="#26a641"/><rect x="424" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b20" x="424" y="70" width="14" height="22" rx="3" fill="#26a641"/><rect x="444" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b21" x="444" y="62" width="14" height="30" rx="3" fill="#26a641"/><rect x="464" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b22" x="464" y="54" width="14" height="38" rx="3" fill="#26a641"/><rect x="484" y="44" width="14" height="48" rx="3" fill="#161b22"/><rect class="bar b23" x="484" y="50" width="14" height="42" rx="3" fill="#26a641"/>
+<text x="31" y="108" class="tick" text-anchor="middle">00:00</text><text x="151" y="108" class="tick" text-anchor="middle">06:00</text><text x="271" y="108" class="tick" text-anchor="middle">12:00</text><text x="391" y="108" class="tick" text-anchor="middle">18:00</text>
+<text x="524" y="46" class="lbl">PEAK</text><text x="610" y="46" class="val" text-anchor="end">02:00</text><text x="524" y="76" class="lbl">AFTER MIDNIGHT</text><text x="610" y="94" class="val" text-anchor="end">33%</text>
+<text x="24" y="120" class="say">Nocturnal. The owl approves.</text>
+</svg>

@@ -1,0 +1,56 @@
+name: Update live status
+
+on:
+  repository_dispatch:
+    types: [squirrel-state]
+  # Re-renders on a timer too, so the banner flips to STALE on its own when
+  # the local agent stops reporting rather than showing a frozen status.
+  schedule:
+    - cron: '7 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: status
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Record the reported state
+        if: github.event_name == 'repository_dispatch'
+        env:
+          STATE: ${{ github.event.client_payload.state }}
+          CONFIDENCE: ${{ github.event.client_payload.confidence }}
+          Z: ${{ github.event.client_payload.z }}
+        run: |
+          node -e '
+            const at = new Date().toISOString();
+            const num = (v) => (v === "" || v == null || Number.isNaN(Number(v)) ? null : Number(v));
+            const state = String(process.env.STATE || "unknown").replace(/[^a-z_]/g, "");
+            require("fs").mkdirSync("profile", { recursive: true });
+            require("fs").writeFileSync(
+              "profile/status.json",
+              JSON.stringify({ state, confidence: num(process.env.CONFIDENCE), z: num(process.env.Z), at }, null, 2) + "\n",
+            );
+          '
+
+      - name: Render
+        run: node scripts/generate-status.mjs --in profile/status.json --out profile/status.svg
+
+      - name: Commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add profile/status.json profile/status.svg
+          git diff --staged --quiet || git commit -m 'chore: update live status'
+          git push
