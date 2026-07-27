@@ -9,6 +9,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { mulberry32 } from './lib/contributions.mjs';
+import { fetchEvents, pushes as pushEvents } from './lib/events.mjs';
 
 const PAD = 18;
 const BAR_W = 14;
@@ -42,30 +43,6 @@ function parseArgs(argv) {
     else if (argv[i] === '--tz') args.tz = argv[++i];
   }
   return args;
-}
-
-// The events feed reaches back ~90 days / 300 events, whichever comes first.
-async function fetchPushes(login, token) {
-  const events = [];
-  for (let page = 1; page <= 3; page++) {
-    const res = await fetch(
-      `https://api.github.com/users/${encodeURIComponent(login)}/events/public?per_page=100&page=${page}`,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          Accept: 'application/vnd.github+json',
-          'User-Agent': 'profile-banner-generator',
-        },
-      },
-    );
-    if (!res.ok) throw new Error(`GitHub API ${res.status}: ${await res.text()}`);
-    const batch = await res.json();
-    events.push(...batch);
-    if (batch.length < 100) break;
-  }
-  return events
-    .filter((e) => e.type === 'PushEvent')
-    .map((e) => ({ at: e.created_at, commits: e.payload?.size ?? 1 }));
 }
 
 function mockPushes() {
@@ -210,7 +187,7 @@ async function main() {
     pushes = mockPushes();
   } else {
     if (!token) throw new Error('Set GH_TOKEN (or GITHUB_TOKEN) to fetch events.');
-    pushes = await fetchPushes(args.login, token);
+    pushes = pushEvents(await fetchEvents(args.login, token));
   }
 
   const data = histogram(pushes, args.tz);
