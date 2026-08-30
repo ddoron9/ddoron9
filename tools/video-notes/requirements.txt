@@ -1,0 +1,6 @@
+# 유튜브 URL 을 입력으로 쓸 때 필요
+yt-dlp>=2024.1.1
+
+# STT. faster-whisper 가 CPU 에서 훨씬 빠르다.
+# 이미 자막이 있어 --srt / --youtube-subs 만 쓴다면 없어도 된다.
+faster-whisper>=1.0.0
